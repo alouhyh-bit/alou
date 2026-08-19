@@ -320,14 +320,37 @@ h2 {
   transform: translate(-50%, -50%);
 }
 
-.node-user {
-  left: 12%;
-  top: 22%;
+.map-orbiter {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  width: 78%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
 }
 
-.node-data {
-  right: 10%;
-  bottom: 19%;
+.map-orbiter .map-node {
+  left: 50%;
+  top: 0;
+  transform: translate(-50%, -50%);
+}
+
+.orbiter-user {
+  transform: translate(-50%, -50%) rotate(-50deg);
+}
+
+.orbiter-user .map-node {
+  transform: translate(-50%, -50%) rotate(50deg);
+}
+
+.orbiter-data {
+  width: 48%;
+  transform: translate(-50%, -50%) rotate(135deg);
+}
+
+.orbiter-data .map-node {
+  transform: translate(-50%, -50%) rotate(-135deg);
 }
 
 .map-note,
@@ -609,6 +632,26 @@ h2 {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .orbiter-user {
+    animation: orbit-user 18s linear infinite;
+    will-change: transform;
+  }
+
+  .orbiter-user .map-node {
+    animation: counter-orbit-user 18s linear infinite;
+    will-change: transform;
+  }
+
+  .orbiter-data {
+    animation: orbit-data 14s linear infinite;
+    will-change: transform;
+  }
+
+  .orbiter-data .map-node {
+    animation: counter-orbit-data 14s linear infinite;
+    will-change: transform;
+  }
+
   .hero-copy,
   .hero-visual {
     animation: hero-in 720ms cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -627,6 +670,42 @@ h2 {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes orbit-user {
+  from {
+    transform: translate(-50%, -50%) rotate(-50deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(310deg);
+  }
+}
+
+@keyframes counter-orbit-user {
+  from {
+    transform: translate(-50%, -50%) rotate(50deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(-310deg);
+  }
+}
+
+@keyframes orbit-data {
+  from {
+    transform: translate(-50%, -50%) rotate(135deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(-225deg);
+  }
+}
+
+@keyframes counter-orbit-data {
+  from {
+    transform: translate(-50%, -50%) rotate(-135deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(225deg);
   }
 }
 
