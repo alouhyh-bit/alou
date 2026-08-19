@@ -144,7 +144,6 @@ a:focus-visible {
   display: flex;
   align-items: center;
   gap: 18px;
-  margin-bottom: 22px;
 }
 
 .hero-avatar {
@@ -158,13 +157,17 @@ a:focus-visible {
   box-shadow: 0 16px 38px var(--shadow);
 }
 
-.hero-role,
+.hero-name,
 .hero-location {
   margin: 0;
 }
 
-.hero-role {
-  font-weight: 720;
+.hero-name {
+  max-width: none;
+  font-size: 1.15rem;
+  font-weight: 740;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 
 .hero-location {
@@ -184,12 +187,6 @@ h2 {
   margin: 0;
   letter-spacing: -0.045em;
   line-height: 1.1;
-}
-
-h1 {
-  max-width: 14ch;
-  font-size: clamp(3.2rem, 5.5vw, 4.9rem);
-  font-weight: 780;
 }
 
 h2 {
@@ -730,11 +727,6 @@ h2 {
     grid-template-columns: 1fr;
     gap: 36px;
     padding-block: 42px;
-  }
-
-  h1 {
-    max-width: none;
-    font-size: clamp(2.65rem, 11vw, 3.2rem);
   }
 
   .hero-visual {
